@@ -28,15 +28,12 @@ export const hoverAnimations = {
   },
 
   shadowPulse: (el: HTMLElement) => {
-    gsap.fromTo(
-      el,
-      { boxShadow: "0px 0px 0px rgba(0,0,0,0)" },
-      {
-        boxShadow: "0px 10px 25px rgba(0,0,0,0.2)",
-        duration: 0.4,
-        ease: "power2.inOut",
-      }
-    );
+    gsap.to(el, {
+      y: -3,
+      boxShadow: "0px 14px 28px -4px rgba(249, 115, 22, 0.28), 0px 8px 12px -4px rgba(234, 88, 12, 0.18)",
+      duration: 0.25,
+      ease: "power2.out",
+    });
   },
 
   float3D: (el: HTMLElement) => {
@@ -45,9 +42,7 @@ export const hoverAnimations = {
     const desc = el.querySelector("p");
     const footer = el.querySelector("div:last-child");
 
-    // Base card lift + tilt
     gsap.to(el, {
-      // y: -10,
       scale: 1.03,
       rotateX: 5,
       rotateY: 2,
@@ -55,8 +50,6 @@ export const hoverAnimations = {
       duration: 0.1,
       ease: "power3.out",
     });
-
-    // Floating inner elements
     gsap.to(img, { y: -10, scale: 1.05, duration: 0.5, ease: "power3.out" });
     gsap.to(title, { y: -8, duration: 0.4, ease: "power3.out" });
     gsap.to(desc, { y: -6, duration: 0.4, ease: "power3.out" });
@@ -74,7 +67,8 @@ export const hoverAnimations = {
       rotateX: 0,
       rotateY: 0,
       scale: 1,
-      duration: 0.1,
+      boxShadow: "none",
+      duration: 0.2,
       ease: "power3.inOut",
     });
 

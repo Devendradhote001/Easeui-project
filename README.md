@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# EaseUI (`dev-ease-ui`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, high-performance React UI component library crafted with GSAP animations, Tailwind CSS, and full TypeScript support.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **21 Interactive Components**: Button, Card, Modal, Input Suite, Navbar, Carousel, Tooltip, Layout, Accordion, Badge, Tabs, Switch, Avatar, Progress, Skeleton, Alert, Dropdown, Toast, Sheet, Pagination, and Kbd.
+- **GSAP Animation Engine**: Hardware-accelerated entrance transitions (`fadeIn`, `scaleIn`, `slideUp`, `bounceIn`) and hover micro-interactions (`jiggle`, `scale`, `bounce`, `float3D`, `shadowPulse`).
+- **Orange-Peach Design System**: Vibrant primary orange gradients, warm amber-peach accents, and stone/slate neutrals.
+- **Dual Theme Architecture**: Built-in Light and Dark mode with high contrast.
+- **100% TypeScript Support**: Complete type definitions and autocomplete.
+- **Fully Responsive**: Mobile drawer navigation, collapsible sidebar, and responsive primitives.
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install dev-ease-ui
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn add dev-ease-ui
 ```
+
+```bash
+pnpm add dev-ease-ui
+```
+
+## Quick Start
+
+Import the stylesheet in your main entry file (`main.tsx` or `App.tsx`):
+
+```tsx
+import "dev-ease-ui/style.css";
+import { Button, Card, Badge, Toast, Kbd } from "dev-ease-ui";
+
+export default function App() {
+  return (
+    <div className="p-8 space-y-4">
+      <Badge variant="primary" dot pulse>
+        Live Release
+      </Badge>
+      <Card
+        title="Interactive Card"
+        description="Crafted with GSAP motion and Tailwind CSS."
+        hoverAnimation="float3D"
+        footer={
+          <Button variant="primary" size="sm">
+            Get Started <Kbd size="xs">↵</Kbd>
+          </Button>
+        }
+      />
+    </div>
+  );
+}
+```
+
+## Theming & Dark Mode
+
+Toggle dark mode by setting `data-theme="dark"` and the `.dark` class on the `<html>` element:
+
+```html
+<html data-theme="dark" class="dark">
+  ...
+</html>
+```
+
+## License
+
+MIT © Devendra Dhote

@@ -3,25 +3,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/libs/utils";
 
 const inputVariants = cva(
-  "w-full rounded-md focus:outline-none shadow-sm transition-all duration-150 bg-white placeholder:text-gray-400",
-  // w-full bg-transparent border-b border-gray-500 pb-2 pt-6 focus:outline-none transition-all
+  "w-full rounded-xl border focus:outline-none shadow-xs transition-all duration-200 bg-white text-stone-900 placeholder:text-stone-400 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-500",
   {
     variants: {
       size: {
-        sm: "px-3 py-1.5 text-sm",
-        md: "px-4 py-2 text-base",
-        lg: "px-5 py-3 text-lg",
+        sm: "px-3 py-1.5 text-xs sm:text-sm",
+        md: "px-3.5 py-2.5 text-sm",
+        lg: "px-4 py-3 text-base",
       },
       tone: {
         default:
-          "border-gray-300 focus:ring-2 focus:ring-blue-400 focus:border-blue-400",
+          "border-stone-300 dark:border-stone-700 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/20 dark:focus:border-orange-500 dark:focus:ring-orange-500/20",
         error:
-          "border-red-400 focus:ring-2 focus:ring-red-400 focus:border-red-400",
+          "border-red-400 focus:ring-3 focus:ring-red-400/20 focus:border-red-500 dark:border-red-500",
         success:
-          "border-green-400 focus:ring-2 focus:ring-green-400 focus:border-green-400",
+          "border-emerald-400 focus:ring-3 focus:ring-emerald-400/20 focus:border-emerald-500 dark:border-emerald-500",
       },
       disabled: {
-        true: "bg-gray-100 text-gray-400 cursor-not-allowed opacity-80",
+        true: "bg-stone-100 text-stone-400 dark:bg-stone-800/60 dark:text-stone-500 cursor-not-allowed opacity-75",
       },
     },
     defaultVariants: {
@@ -33,13 +32,14 @@ const inputVariants = cva(
 );
 
 export interface InputProps
-  extends React.InputHTMLAttributes<HTMLInputElement>,
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "disabled">,
     VariantProps<typeof inputVariants> {
   label?: string;
   hint?: string;
   error?: string;
   id?: string;
   size?: "sm" | "md" | "lg";
+  disabled?: boolean;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -62,11 +62,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       React.useId?.() ||
       `input-${Math.random().toString(36).slice(2, 9)}`;
     return (
-      <div className="flex flex-col gap-1 w-full">
+      <div className="flex flex-col gap-1.5 w-full text-left">
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-gray-700"
+            className="text-xs sm:text-sm font-semibold text-stone-700 dark:text-stone-300"
           >
             {label}
           </label>
@@ -79,9 +79,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error ? (
-          <p className="text-sm text-red-500">{error}</p>
+          <p className="text-xs text-red-500">{error}</p>
         ) : hint ? (
-          <p className="text-sm text-gray-500">{hint}</p>
+          <p className="text-xs text-stone-500 dark:text-stone-400">{hint}</p>
         ) : null}
       </div>
     );

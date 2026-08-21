@@ -13,10 +13,12 @@
   "type": "module",
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/easeui.es.js",
       "require": "./dist/easeui.umd.js"
     },
-    "./style.css": "./dist/index.css"
+    "./style.css": "./dist/index.css",
+    "./dist/index.css": "./dist/index.css"
   },
   "scripts": {
     "dev": "vite",

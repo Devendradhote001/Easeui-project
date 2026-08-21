@@ -9,33 +9,40 @@ interface PropsTableProps {
 
 const PropsTable = ({ data }: PropsTableProps) => {
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-      <table className="w-full">
-        <thead className="">
-          <tr>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">Prop</th>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">Type</th>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">
+    <div className="overflow-x-auto rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xs bg-white dark:bg-stone-900">
+      <table className="w-full text-left border-collapse min-w-[520px]">
+        <thead>
+          <tr className="border-b border-stone-200 dark:border-stone-800 bg-stone-100/70 dark:bg-stone-950/70">
+            <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+              Prop
+            </th>
+            <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+              Type
+            </th>
+            <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
               Default
             </th>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">
+            <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
               Description
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
           {data.map((row, i) => (
-            <tr key={i} className="hover:bg-gray-50 transition-colors">
-              <td className="px-4 py-3 text-sm font-mono text-blue-600">
+            <tr
+              key={i}
+              className="hover:bg-orange-50/40 dark:hover:bg-stone-800/50 transition-colors"
+            >
+              <td className="px-4 py-3 text-xs md:text-sm font-mono font-bold text-orange-700 dark:text-orange-400">
                 {row.prop}
               </td>
-              <td className="px-4 py-3 text-sm font-mono text-gray-600">
+              <td className="px-4 py-3 text-xs md:text-sm font-mono text-stone-800 dark:text-stone-200 font-medium">
                 {row.type}
               </td>
-              <td className="px-4 py-3 text-sm font-mono text-gray-500">
+              <td className="px-4 py-3 text-xs md:text-sm font-mono text-stone-600 dark:text-stone-400">
                 {row.default}
               </td>
-              <td className="px-4 py-3 text-sm text-gray-700">
+              <td className="px-4 py-3 text-xs md:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-normal">
                 {row.description}
               </td>
             </tr>

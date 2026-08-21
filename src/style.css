@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #0f172a;
+  --text-muted: #475569;
+  --border-color: #e2e8f0;
+  --card-bg: #ffffff;
+  --primary-color: #ea580c;
+  --primary-hover: #c2410c;
+  --peach-light: #fff7ed;
+  --peach-accent: #fb923c;
+}
+
+[data-theme="dark"],
+.dark {
+  --bg-color: #09090b;
+  --text-color: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #27272a;
+  --card-bg: #18181b;
+  --primary-color: #f97316;
+  --primary-hover: #fb923c;
+  --peach-light: #2c160c;
+  --peach-accent: #fdba74;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
