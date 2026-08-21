@@ -16,19 +16,30 @@ const CodeBlock = ({ code, language = "tsx" }: CodeBlockProps) => {
   };
 
   return (
-    <div className="relative">
-      <div className="flex items-center justify-between bg-gray-900 text-gray-100 px-4 py-2 rounded-t-md">
-        <span className="text-xs font-mono uppercase">{language}</span>
+    <div className="relative rounded-xl overflow-hidden border border-stone-800 shadow-md">
+      <div className="flex items-center justify-between bg-stone-950 px-4 py-2 border-b border-stone-800 text-stone-300">
+        <span className="text-xs font-mono font-semibold tracking-wider text-orange-400 uppercase">
+          {language}
+        </span>
         <button
           onClick={copyToClipboard}
-          className="flex items-center gap-2 px-2 py-1 text-xs bg-gray-800 hover:bg-gray-700 rounded transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-stone-800 hover:bg-stone-700 text-stone-200 rounded-lg transition-colors cursor-pointer"
         >
-          {copied ? <Check size={14} /> : <Copy size={14} />}
-          {copied ? "Copied!" : "Copy"}
+          {copied ? (
+            <>
+              <Check size={13} className="text-emerald-400" />
+              <span className="text-emerald-400">Copied!</span>
+            </>
+          ) : (
+            <>
+              <Copy size={13} className="text-stone-400" />
+              <span>Copy</span>
+            </>
+          )}
         </button>
       </div>
-      <pre className="bg-gray-50 border border-t-0 border-gray-200 p-4 rounded-b-md overflow-x-auto">
-        <code className="text-sm text-gray-800">{code}</code>
+      <pre className="bg-stone-900/95 p-4 overflow-x-auto text-xs sm:text-sm font-mono text-stone-100 leading-relaxed">
+        <code>{code}</code>
       </pre>
     </div>
   );

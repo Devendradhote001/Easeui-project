@@ -9,15 +9,15 @@ const modalVariants = cva(
     variants: {
       variant: {
         light:
-          "bg-white text-gray-900 shadow-2xl border border-gray-200 hover:shadow-xl",
-        dark: "bg-slate-900 text-white shadow-lg border border-slate-700 hover:shadow-xl",
+          "bg-white text-stone-900 shadow-2xl border border-stone-200 dark:bg-stone-900 dark:text-stone-100 dark:border-stone-800",
+        dark: "bg-stone-900 text-white shadow-2xl border border-stone-800",
         outline:
-          "bg-transparent border border-gray-400 text-gray-800 dark:border-gray-600 dark:text-gray-100 backdrop-blur-md",
+          "bg-white/90 dark:bg-stone-900/90 border border-orange-300/80 text-stone-900 dark:border-orange-800/80 dark:text-stone-100 backdrop-blur-md shadow-2xl",
       },
       size: {
-        sm: "w-[90%] max-w-sm p-4",
-        md: "w-[90%] max-w-md p-6",
-        lg: "w-[90%] max-w-lg p-8",
+        sm: "w-[92%] max-w-sm p-5",
+        md: "w-[92%] max-w-md p-6 sm:p-7",
+        lg: "w-[92%] max-w-lg p-7 sm:p-8",
       },
     },
     defaultVariants: {
@@ -64,9 +64,9 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
     const Comp = asChild ? Slot : "div";
 
     return (
-      <div className="fixed inset-0 flex items-center justify-center z-50">
+      <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
           onClick={onClose}
         />
 
@@ -74,47 +74,39 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           ref={ref}
           className={cn(
             modalVariants({ variant, size }),
-            "relative rounded-xl transform scale-100 transition-all duration-300 animate-fadeIn",
+            "relative rounded-2xl transform scale-100 transition-all duration-300 animate-fadeIn",
             className
           )}
           {...props}
         >
           <div>
             {title && (
-              <h3 className="text-xl font-semibold mb-2 text-[inherit]">
+              <h3 className="text-xl font-bold mb-2 text-stone-900 dark:text-stone-50">
                 {title}
               </h3>
             )}
 
             {description && (
-              <p className="text-gray-600 dark:text-gray-300 mb-4 text-[inherit]">
+              <p className="text-stone-600 dark:text-stone-300 text-sm mb-5 leading-relaxed">
                 {description}
               </p>
             )}
 
-            <div className="mb-4">{children}</div>
+            <div className="mb-6">{children}</div>
 
-            <div className="flex justify-end gap-3 mt-6">
+            <div className="flex justify-end gap-3 pt-2">
               <button
+                type="button"
                 onClick={onClose}
-                className={cn(
-                  "px-4 py-2 rounded-md font-medium transition",
-                  variant === "dark"
-                    ? "border border-slate-600 hover:bg-slate-700"
-                    : "border border-gray-300 hover:bg-gray-100"
-                )}
+                className="px-4 py-2 text-sm rounded-xl font-semibold border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
               >
                 {closeText}
               </button>
 
               <button
+                type="button"
                 onClick={onDone}
-                className={cn(
-                  "px-4 py-2 rounded-md text-white font-medium transition",
-                  variant === "dark"
-                    ? "bg-indigo-500 hover:bg-indigo-600"
-                    : "bg-indigo-600 hover:bg-indigo-700"
-                )}
+                className="px-5 py-2 text-sm rounded-xl text-white font-semibold bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-sm shadow-orange-500/20 transition-all cursor-pointer"
               >
                 {doneText}
               </button>

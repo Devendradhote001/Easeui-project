@@ -16,7 +16,7 @@ export const InputWithIcon = React.forwardRef<HTMLInputElement, Props>(
       icon,
       iconPosition = "left",
       className,
-      iconColor = "#9ca3af",
+      iconColor = "#a8a29e",
       animated = true,
       ...props
     },
@@ -33,7 +33,7 @@ export const InputWithIcon = React.forwardRef<HTMLInputElement, Props>(
         gsap.to(iconRef.current, {
           scale: 1.15,
           y: 0,
-          color: "#3b82f6",
+          color: "#ea580c",
           duration: 0.15,
           ease: "power2.out",
         });
@@ -59,17 +59,20 @@ export const InputWithIcon = React.forwardRef<HTMLInputElement, Props>(
 
     const paddingClass = icon
       ? iconPosition === "left"
-        ? "pl-12"
-        : "pr-12"
+        ? "pl-11"
+        : "pr-11"
       : "";
 
+    const iconTopClass = props.label ? "top-[calc(50%+12px)]" : "top-1/2";
+
     return (
-      <div ref={wrapperRef} className="relative w-full">
+      <div ref={wrapperRef} className="relative w-full text-left">
         {icon && iconPosition === "left" && (
           <div
             ref={iconRef}
             className={cn(
-              "absolute left-4 top-11 -translate-y-1/2 text-gray-400 transition-all duration-200 pointer-events-none",
+              "absolute left-3.5 -translate-y-1/2 text-stone-400 transition-all duration-200 pointer-events-none z-10",
+              iconTopClass,
               animated && "will-change-transform will-change-color"
             )}
             style={{ color: iconColor }}
@@ -81,18 +84,15 @@ export const InputWithIcon = React.forwardRef<HTMLInputElement, Props>(
         <Input
           ref={ref}
           {...props}
-          className={cn(
-            "rounded-xl border border-gray-300 bg-white shadow-sm hover:border-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200",
-            paddingClass,
-            className
-          )}
+          className={cn(paddingClass, className)}
         />
 
         {icon && iconPosition === "right" && (
           <div
             ref={iconRef}
             className={cn(
-              "absolute right-1/2 top-1/2 -translate-y-1/2 text-gray-400 transition-all duration-200 pointer-events-none",
+              "absolute right-3.5 -translate-y-1/2 text-stone-400 transition-all duration-200 pointer-events-none z-10",
+              iconTopClass,
               animated && "will-change-transform will-change-color"
             )}
             style={{ color: iconColor }}

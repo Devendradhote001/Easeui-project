@@ -17,7 +17,7 @@ export const AnimatedInput = React.forwardRef<HTMLInputElement, InputProps>(
           el,
           { boxShadow: "0 0 0 rgba(0,0,0,0)" },
           {
-            boxShadow: "0 6px 20px rgba(59,130,246,0.12)",
+            boxShadow: "0 6px 22px rgba(249, 115, 22, 0.22)",
             duration: 0.15,
             ease: "power2.inOut",
           }
@@ -46,7 +46,6 @@ export const AnimatedInput = React.forwardRef<HTMLInputElement, InputProps>(
       };
     }, []);
 
-    // forward refs: prefer external ref, else internal elRef
     return (
       <Input
         ref={(node) => {

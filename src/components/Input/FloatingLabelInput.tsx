@@ -2,15 +2,15 @@ import React, { useState } from "react";
 import { cn } from "@/libs/utils";
 import { cva } from "class-variance-authority";
 
-const wrapper = cva("relative w-full");
+const wrapper = cva("relative w-full text-left");
 const inputCls = cva(
-  "w-full bg-transparent border-b border-gray-500 pb-2 pt-6 focus:outline-none transition-all",
+  "w-full bg-transparent border-b border-stone-300 dark:border-stone-700 pb-2 pt-6 focus:border-orange-500 dark:focus:border-orange-500 focus:outline-none transition-all text-stone-900 dark:text-stone-100",
   {
     variants: {
       size: {
-        sm: "text-sm",
-        md: "text-base",
-        lg: "text-lg",
+        sm: "text-xs sm:text-sm",
+        md: "text-sm sm:text-base",
+        lg: "text-base sm:text-lg",
       },
     },
     defaultVariants: { size: "md" },
@@ -18,7 +18,7 @@ const inputCls = cva(
 );
 
 export interface FloatingLabelProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label: string;
   size?: "sm" | "md" | "lg";
 }
@@ -47,8 +47,10 @@ export const FloatingLabelInput = React.forwardRef<
       />
       <label
         className={cn(
-          "absolute left-0 top-2 origin-left text-gray-500 pointer-events-none transform transition-all",
-          shrink ? "-translate-y-4 scale-75" : "translate-y-0 scale-100"
+          "absolute left-0 top-2 origin-left pointer-events-none transform transition-all text-stone-500 dark:text-stone-400 font-medium",
+          shrink
+            ? "-translate-y-3.5 scale-75 text-orange-600 dark:text-orange-400 font-semibold"
+            : "translate-y-2 scale-100"
         )}
       >
         {label}
