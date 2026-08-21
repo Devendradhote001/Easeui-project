@@ -36,7 +36,7 @@ const HomeLayout = () => {
               Docs
             </button>
             <a
-              href="https://github.com"
+              href="https://github.com/Amit-Ashok-Swain/Easeui-project.git"
               target="_blank"
               rel="noreferrer"
               className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
