@@ -6,7 +6,7 @@
   "license": "MIT",
   "main": "dist/easeui.umd.js",
   "module": "dist/easeui.es.js",
-  "types": "dist/types/index.d.ts",
+  "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -20,7 +20,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.lib.json",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "peerDependencies": {
@@ -45,6 +45,7 @@
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.3",
     "typescript": "~5.8.3",
-    "vite": "^7.1.7"
+    "vite": "^7.1.7",
+    "vite-plugin-dts": "^5.0.3"
   }
 }

@@ -15,8 +15,7 @@
     "declarationMap": true,
     "strict": true,
     "skipLibCheck": true,
-    "verbatimModuleSyntax": true,
-    "ignoreDeprecations": "5.0"
+    "verbatimModuleSyntax": true
   },
   "include": ["src"]
 }
