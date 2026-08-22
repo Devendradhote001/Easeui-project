@@ -1,4 +1,5 @@
-{
+
+  {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "ES2022",
@@ -8,7 +9,6 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
     "baseUrl": "./",
-    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["src/*"]
     },
