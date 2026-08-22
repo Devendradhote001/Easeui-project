@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { cn } from "@/libs/utils";
 
-export interface FloatingLabelProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface FloatingLabelProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label: string;
   size?: "sm" | "md" | "lg";
 }

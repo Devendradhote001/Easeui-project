@@ -8,20 +8,15 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
     "baseUrl": "./",
-    "ignoreDeprecations": "5.0",
     "paths": {
       "@/*": ["src/*"]
     },
-
-    /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-
-    /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
