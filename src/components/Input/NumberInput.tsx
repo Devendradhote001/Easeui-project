@@ -9,13 +9,14 @@ type NumberProps = Omit<InputProps, "type" | "onChange"> & {
 };
 
 export const NumberInput = React.forwardRef<HTMLInputElement, NumberProps>(
-  ({ onChange, step = 1, min, max, ...props }, ref) => {
+  ({ onChange, step = 1, min, max, label, ...props }, ref) => {
     const handleInc = () => {
       const cur = Number((ref as any)?.current?.value || props.value || 0);
       const next = cur + step;
       if (max !== undefined && next > max) return;
       onChange?.(next);
     };
+
     const handleDec = () => {
       const cur = Number((ref as any)?.current?.value || props.value || 0);
       const next = cur - step;
@@ -23,23 +24,31 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberProps>(
       onChange?.(next);
     };
 
+    const btnStyle = {
+      backgroundColor: "var(--color-surface-control)",
+      borderColor: "var(--color-border)",
+      color: "var(--color-text)",
+    };
+
     return (
-      <div className="flex items-stretch gap-2">
+      <div className="flex items-end gap-2 w-full">
         <div className="flex-1">
-          <Input {...(props as any)} ref={ref} type="number" />
+          <Input {...(props as any)} label={label} ref={ref} type="number" />
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 mb-0.5">
           <button
             type="button"
             onClick={handleInc}
-            className="px-3 py-1 bg-gray-100 rounded"
+            className="w-8 h-[19px] flex items-center justify-center rounded text-xs font-bold border"
+            style={btnStyle}
           >
             +
           </button>
           <button
             type="button"
             onClick={handleDec}
-            className="px-3 py-1 bg-gray-100 rounded"
+            className="w-8 h-[19px] flex items-center justify-center rounded text-xs font-bold border"
+            style={btnStyle}
           >
             −
           </button>
@@ -48,4 +57,5 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberProps>(
     );
   }
 );
+
 NumberInput.displayName = "NumberInput";

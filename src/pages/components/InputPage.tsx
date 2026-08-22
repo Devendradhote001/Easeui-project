@@ -1,4 +1,4 @@
-import ComponentDemo from "@/pages/ComponentsDemo"; // your reusable ComponentDemo
+import ComponentDemo from "@/pages/ComponentsDemo";
 import PropsTable from "@/components/Personal/PropsTable";
 import { Input } from "@/components";
 import { PasswordInput } from "@/components/Input/PasswordInput";
@@ -54,7 +54,7 @@ const InputPage = () => {
     <div className="max-w-4xl mx-auto p-4 space-y-12">
       <div className="space-y-2">
         <h1 className="text-4xl font-bold tracking-tight">Input</h1>
-        <p className="text-gray-600 text-lg">
+        <p className="text-muted text-lg">
           Input component for user forms with standard styling and easy
           customization.
         </p>
@@ -66,26 +66,10 @@ const InputPage = () => {
         <div className="space-y-2">
           <h3 className="text-lg font-medium">Normal</h3>
           <ComponentDemo code={variantsCode}>
-            <div className="flex flex-col gap-4">
-              <Input
-                label="Full Name"
-                placeholder="Enter your name"
-                size="sm"
-              />
-              <Input
-                label="Email"
-                type="email"
-                placeholder="Enter your email"
-                // variant="success"
-                size="md"
-              />
-              <Input
-                label="Email"
-                type="email"
-                placeholder="Enter your email"
-                // variant="success"
-                size="lg"
-              />
+            <div className="flex flex-col gap-4 w-64">
+              <Input label="Full Name" placeholder="Enter your name" size="sm" />
+              <Input label="Email" type="email" placeholder="Enter your email" size="md" />
+              <Input label="Email" type="email" placeholder="Enter your email" size="lg" />
             </div>
           </ComponentDemo>
         </div>
@@ -93,10 +77,10 @@ const InputPage = () => {
         <div className="space-y-2">
           <h3 className="text-lg font-medium">Password Type</h3>
           <ComponentDemo code={sizesCode}>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 w-64">
               <AnimatedInput label="Animated" placeholder="Focus me" />
               <FloatingLabelInput label="Floating" placeholder="" />
-              <InputWithIcon label="Search" icon={<Search />} />
+              <InputWithIcon label="Search" icon={<Search size={16} />} />
               <PasswordInput label="Password" />
               <NumberInput label="Age" onChange={(v) => console.log(v)} />
             </div>
