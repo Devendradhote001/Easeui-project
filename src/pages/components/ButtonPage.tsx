@@ -44,11 +44,11 @@ import { Button } from "@/components/Button/Button"
       <header className="space-y-2">
         <p
           className="text-4xl font-bold tracking-tight"
-          style={{ color: "var(--text-color)" }}
+          style={{ color: "var(--color-text)" }}
         >
           Button
         </p>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-muted">
           Displays a button or a component that looks like a button.
         </p>
       </header>

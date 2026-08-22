@@ -1,35 +1,54 @@
 @import "tailwindcss";
+
 :root {
-  --bg-color: #ffffff;
-  --text-color: #000000;
-  --primary-color: #2563eb;
-  /* --card-bg: #f3f4f6; */
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-text-subtle: #6b7280;
+  --color-text-placeholder: #9ca3af;
+  --color-primary: #2563eb;
+  --color-border: #e5e7eb;
+  --color-surface-preview: #e5e7eb;
+  --color-surface-subtle: #f9fafb;
+  --color-surface-control: #f3f4f6;
 }
 
 [data-theme="dark"] {
-  --bg-color: #18181b;
-  --text-color: #f4f4f5;
-  --primary-color: #3b82f6;
-  --card-bg: #27272a;
+  --color-bg: #18181b;
+  --color-text: #f4f4f5;
+  --color-text-subtle: #a1a1aa;
+  --color-text-placeholder: #71717a;
+  --color-primary: #3b82f6;
+  --color-border: #3f3f46;
+  --color-surface-raised: #27272a;
+  --color-surface-preview: #27272a;
+  --color-surface-subtle: #1f1f23;
+  --color-surface-control: #3f3f46;
 }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   transition: background-color 0.25s, color 0.25s;
 }
 
+.font-secondary {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
+}
+
+.text-muted {
+  color: var(--color-text-subtle);
+}
+
+input::placeholder {
+  color: var(--color-text-placeholder);
 }

@@ -9,33 +9,36 @@ interface PropsTableProps {
 
 const PropsTable = ({ data }: PropsTableProps) => {
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
+    <div
+      className="overflow-hidden rounded-lg shadow-sm border"
+      style={{ borderColor: "var(--color-border)" }}
+    >
       <table className="w-full">
-        <thead className="">
-          <tr>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">Prop</th>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">Type</th>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">
-              Default
-            </th>
-            <th className="px-4 py-3 text-left text-sm font-semibold ">
-              Description
-            </th>
+        <thead>
+          <tr style={{ borderBottom: "1px solid var(--color-border)", backgroundColor: "var(--color-surface-subtle)" }}>
+            <th className="px-4 py-3 text-left text-sm font-semibold" style={{ color: "var(--color-text)" }}>Prop</th>
+            <th className="px-4 py-3 text-left text-sm font-semibold" style={{ color: "var(--color-text)" }}>Type</th>
+            <th className="px-4 py-3 text-left text-sm font-semibold" style={{ color: "var(--color-text)" }}>Default</th>
+            <th className="px-4 py-3 text-left text-sm font-semibold" style={{ color: "var(--color-text)" }}>Description</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody>
           {data.map((row, i) => (
-            <tr key={i} className="hover:bg-gray-50 transition-colors">
-              <td className="px-4 py-3 text-sm font-mono text-blue-600">
+            <tr
+              key={i}
+              className="transition-colors"
+              style={{ borderBottom: "1px solid var(--color-border)", backgroundColor: "var(--color-bg)" }}
+            >
+              <td className="px-4 py-3 text-sm font-mono text-blue-500">
                 {row.prop}
               </td>
-              <td className="px-4 py-3 text-sm font-mono text-gray-600">
+              <td className="px-4 py-3 text-sm font-mono" style={{ color: "var(--color-text-subtle)" }}>
                 {row.type}
               </td>
-              <td className="px-4 py-3 text-sm font-mono text-gray-500">
+              <td className="px-4 py-3 text-sm font-mono" style={{ color: "var(--color-text-subtle)" }}>
                 {row.default}
               </td>
-              <td className="px-4 py-3 text-sm text-gray-700">
+              <td className="px-4 py-3 text-sm" style={{ color: "var(--color-text)" }}>
                 {row.description}
               </td>
             </tr>

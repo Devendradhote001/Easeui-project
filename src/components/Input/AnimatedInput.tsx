@@ -46,7 +46,6 @@ export const AnimatedInput = React.forwardRef<HTMLInputElement, InputProps>(
       };
     }, []);
 
-    // forward refs: prefer external ref, else internal elRef
     return (
       <Input
         ref={(node) => {

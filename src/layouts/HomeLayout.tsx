@@ -6,9 +6,10 @@ type Props = {};
 const HomeLayout = ({}: Props) => {
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
-
-      <main className="flex-grow p-6">
+      <header className="sticky top-0 z-30" style={{ backgroundColor: "var(--color-bg)", borderBottom: "1px solid var(--color-border)" }}>
+        <Navbar />
+      </header>
+      <main className="flex-grow overflow-hidden">
         <Outlet />
       </main>
     </div>
