@@ -17,6 +17,7 @@ const CodeBlock = ({ code, language = "tsx" }: CodeBlockProps) => {
 
   return (
     <div className="relative">
+      {/* Always-dark header bar — intentional code-editor aesthetic */}
       <div className="flex items-center justify-between bg-gray-900 text-gray-100 px-4 py-2 rounded-t-md">
         <span className="text-xs font-mono uppercase">{language}</span>
         <button
@@ -27,8 +28,18 @@ const CodeBlock = ({ code, language = "tsx" }: CodeBlockProps) => {
           {copied ? "Copied!" : "Copy"}
         </button>
       </div>
-      <pre className="bg-gray-50 border border-t-0 border-gray-200 p-4 rounded-b-md overflow-x-auto">
-        <code className="text-sm text-gray-800">{code}</code>
+
+      {/* Code body — theme-aware */}
+      <pre
+        className="p-4 rounded-b-md overflow-x-auto text-sm font-mono"
+        style={{
+          background: "var(--code-body-bg)",
+          color: "var(--code-body-text)",
+          border: "1px solid var(--border-color)",
+          borderTop: "none",
+        }}
+      >
+        <code>{code}</code>
       </pre>
     </div>
   );
