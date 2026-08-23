@@ -1,0 +1,7 @@
+{
+  "buildCommand": "vite build --config vite.app.config.ts",
+  "outputDirectory": "dist-app",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

@@ -1,33 +1,59 @@
 @import "tailwindcss";
+
+/* Enable Tailwind dark: variant via data-theme attribute */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ─── Light theme (default) ────────────────────────────────── */
 :root {
-  --bg-color: #ffffff;
-  --text-color: #000000;
-  --primary-color: #2563eb;
-  /* --card-bg: #f3f4f6; */
+  --bg-color:         #ffffff;
+  --text-color:       #09090b;
+  --text-muted:       #71717a;
+  --primary-color:    #2563eb;
+
+  --surface-color:    #f4f4f5;   /* cards, sidebars, elevated panels */
+  --surface-hover:    #e4e4e7;   /* hover state on surface */
+  --border-color:     #e4e4e7;   /* all borders / dividers */
+
+  --demo-bg:          #e4e4e7;   /* ComponentDemo preview area  */
+  --demo-bar-bg:      #f4f4f5;   /* ComponentDemo header bar    */
+  --demo-btn-bg:      #e4e4e7;   /* "View Code" button          */
+  --demo-btn-hover:   #d4d4d8;   /* "View Code" button hover    */
+
+  --code-body-bg:     #f8fafc;   /* CodeBlock <pre> background  */
+  --code-body-text:   #1e293b;   /* CodeBlock <pre> text        */
 }
 
+/* ─── Dark theme ────────────────────────────────────────────── */
 [data-theme="dark"] {
-  --bg-color: #18181b;
-  --text-color: #f4f4f5;
-  --primary-color: #3b82f6;
-  --card-bg: #27272a;
+  --bg-color:         #09090b;
+  --text-color:       #fafafa;
+  --text-muted:       #a1a1aa;
+  --primary-color:    #3b82f6;
+
+  --surface-color:    #18181b;
+  --surface-hover:    #27272a;
+  --border-color:     #27272a;
+
+  --demo-bg:          #27272a;
+  --demo-bar-bg:      #18181b;
+  --demo-btn-bg:      #3f3f46;
+  --demo-btn-hover:   #52525b;
+
+  --code-body-bg:     #18181b;
+  --code-body-text:   #e2e8f0;
 }
 
+/* ─── Base ─────────────────────────────────────────────────── */
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
   transition: background-color 0.25s, color 0.25s;
 }
 
+/* ─── Animations ───────────────────────────────────────────── */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1);    }
 }
 
 .animate-fadeIn {
