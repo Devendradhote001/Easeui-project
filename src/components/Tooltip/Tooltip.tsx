@@ -52,7 +52,7 @@ const arrowVariants = cva("absolute w-2 h-2 rotate-45", {
 });
 
 interface TooltipProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "content">,
     VariantProps<typeof tooltipVariants> {
   content: React.ReactNode;
   animation?: keyof typeof entranceAnimations;
